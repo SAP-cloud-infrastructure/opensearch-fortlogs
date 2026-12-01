@@ -1,16 +1,16 @@
 #  SPDX-FileCopyrightText: 2026 SAP SE or an SAP affiliate company
 #  SPDX-License-Identifier: Apache-2.0
 
-# OpenSearch 3.9.0
-FROM opensearchproject/opensearch@sha256:3b55f6b6249cfdb92b52ee59adc8a266203ba9ef9f5d82544fad6f1af2f3609e
+# OpenSearch 3.8.0
+FROM opensearchproject/opensearch@sha256:bcc1797519726ceb6d651d4a3e60b7c30da91793914a8dfe75fd441d4f641509
 
 LABEL source_repository="https://github.com/SAP-cloud-infrastructure/opensearch-fortlogs.git"
 
 # Download and verify plugin archives
-RUN curl -fsSL https://github.com/SAP-cloud-infrastructure/opensearch-alerting/releases/download/3.9.0.0-sci-v3/opensearch-alerting-3.9.0.0-sci-v3-SNAPSHOT.zip -o /tmp/opensearch-alerting.zip \
- && curl -fsSL https://github.com/SAP-cloud-infrastructure/opensearch-security-analytics/releases/download/3.9.0.0-sci-v3/opensearch-security-analytics-3.9.0.0-sci-v3-SNAPSHOT.zip -o /tmp/opensearch-security-analytics.zip \
- && echo "3bd6de1a8a39e60363d35b282bd6fb15bbde6ec892b0a3138c1ce71f20ef6cb9 /tmp/opensearch-alerting.zip" | sha256sum -c - \
- && echo "09def244321573195b9e85d561a142fec6ec046a2fe8a5063fe152ea97fc476a /tmp/opensearch-security-analytics.zip" | sha256sum -c -
+RUN curl -fsSL https://github.com/SAP-cloud-infrastructure/opensearch-alerting/releases/download/3.8.0.0-sci-v6/opensearch-alerting-3.8.0.0-sci-v6-SNAPSHOT.zip -o /tmp/opensearch-alerting.zip \
+ && curl -fsSL https://github.com/SAP-cloud-infrastructure/opensearch-security-analytics/releases/download/3.8.0.0-sci-v7/opensearch-security-analytics-3.8.0.0-sci-v7-SNAPSHOT.zip -o /tmp/opensearch-security-analytics.zip \
+ && echo "993cfd85284789e65d4a7c260495ab0e94fa0e96accd35814584dece738d2abe /tmp/opensearch-alerting.zip" | sha256sum -c - \
+ && echo "309b4559a2174b002acb1eab838889ba536c4281b39253b50c8aec1166a6f25a  /tmp/opensearch-security-analytics.zip" | sha256sum -c -
 
 # Don't change the order!
 RUN /usr/share/opensearch/bin/opensearch-plugin remove opensearch-security-analytics \
